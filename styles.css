@@ -179,6 +179,10 @@ font-display: swap;
   span {
     color: var(--warning);
   }
+
+  figcaption {
+    font-size: 0.7rem;
+  }
 }
 
 @layer layout {
