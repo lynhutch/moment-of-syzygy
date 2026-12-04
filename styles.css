@@ -73,7 +73,7 @@ font-display: swap;
 
     --line-length-short: 30ch;
     --line-length-normal: 65ch;
-    --line-length-long: 100ch;
+    --line-length-long: 80ch;
 
     --tracking-tight: -.02em;
     --tracking-normal: 0;
@@ -131,7 +131,7 @@ font-display: swap;
   p {
     font-family: var(--body-font);
     font-size: var(--font-size-base);
-    max-inline-size: 100ch;
+    max-inline-size: var(--line-length-long);
     margin-inline: auto;
     margin-block: auto;
     padding-block-end: var(--spacing-md);
