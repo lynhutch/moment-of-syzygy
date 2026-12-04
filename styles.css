@@ -551,6 +551,9 @@ font-display: swap;
   }
 }
 
+/* fallback styles to fix card styling issues in Safari, 
+disabling these styles will show desired and appropriate 
+styling in Chrome and Firefox */
 @supports (-webkit-appearance: none) {
     .card-container {
         display: flex;
