@@ -196,10 +196,6 @@ font-display: swap;
 
     justify-content: space-between;
     grid-auto-flow: dense;
-    grid-auto-rows: minmax(0, auto);
-
-    container-type: inline-size;
-    container-name: card;
   }
 
   .container {
@@ -308,21 +304,6 @@ font-display: swap;
     line-height: var(--line-height-normal);
   }
 
-  @container card (min-width: 782px) {
-    /* changes at wide width when there are three cards in a single row */
-    .featured-card {
-        padding-inline: 1.5rem;
-        padding-block: 1.5rem;
-    }
-    .featured-card h3 {
-        font-size: 1.55rem;
-    }
-
-    .featured-card p {
-        font-size: 1.1rem;
-    }
-  }
-
   .comment-form {
     display: flex;
     flex-direction: column;
@@ -391,6 +372,9 @@ font-display: swap;
     margin-inline: auto;
     padding: clamp(2rem, .95rem + 6vw, 6rem);
     text-align: left;
+
+    container-type: inline-size;
+    container-name: notes;
   }
 
   .note-title {
@@ -400,6 +384,13 @@ font-display: swap;
   .note-content {
     font-size: clamp(.7rem, .35rem + 2vw, 1.05rem);
     padding: 0;
+  }
+
+    /* changes at wide width when there are three cards in a single row */
+  @container notes (max-width: 908px) {
+    .note-content {
+        padding-inline: var(--spacing-md);
+    }
   }
 
   .practice {
@@ -539,39 +530,54 @@ font-display: swap;
 }
 
 @supports not (container-type: inline-size) {
-  @media (min-width: 888px) {
+
+  .card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-gap: var(--spacing-md);
+
+    justify-content: space-between;
+    grid-auto-flow: dense;
+  }
+
+  .featured-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-inline: auto;
+    margin-block: auto;
+    padding: clamp(var(--spacing-sm), 3vw, var(--spacing-lg));
+    background-color: var(--midnight);
+    color: var(--frost-blue);
+    border-radius: var(--border-radius);
+    min-width: 250px;
+  }
+
+  .featured-card a {
+    text-decoration: none;
+    max-inline-size: 100%;
+    margin-inline: auto;
+  }
+
+  .featured-card h3 {
+    font-size: 1.5rem;
+    text-shadow: var(--dark-bg-shadow);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .featured-card p {
+    line-height: var(--line-height-normal);
+  }
+
+  @media (min-width: 908px) {
     /* Fallback for container query */
-    .featured-card {
-        padding-inline: 1.5rem;
-        padding-block: 1.5rem;
-    }
-    .featured-card h3 {
-        font-size: var(--font-size-heading);
+    .note-content {
+        padding-inline: var(--spacing-md);
     }
   }
-}
-
-/* fallback styles to fix card styling issues in Safari, 
-disabling these styles will show desired and appropriate 
-styling in Chrome and Firefox */
-@supports (-webkit-appearance: none) {
-    .card-container {
-        display: flex;
-        flex-direction: row;
-        gap: 20px;
-    }
-
-    .featured-card {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-evenly;
-    }
-
-    @media (max-width: 845px) {
-        .card-container {
-            flex-direction: column;
-        }
-    }
 }
 
 @media (max-width: 700px) {
