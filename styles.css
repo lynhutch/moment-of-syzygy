@@ -218,7 +218,6 @@ font-display: swap;
     grid-gap: var(--spacing-md);
     margin-inline: auto;
     margin-block: auto;
-    padding-inline: var(--spacing-md);
   }
 
   .main-grid p {
