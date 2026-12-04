@@ -5,4 +5,4 @@ An astronomy mini educational site to help you learn in bite-sized lessons. Disc
 Live Site: https://lynhutch.github.io/moment-of-syzygy/ 
 
 Home Page 
-(./Home-Page_A-Moment-of-Syzygy.png)
+(images/Home-Page_A-Moment-of-Syzygy.png)
