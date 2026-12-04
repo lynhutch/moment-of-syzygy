@@ -467,6 +467,10 @@ font-display: swap;
     text-decoration: underline;
   }
 
+  .aside-nav-list a:hover {
+    text-decoration: underline;
+  }
+
   .form-field:user-invalid {
     border: 2px solid var(--warning);
     border-radius: 4px;
